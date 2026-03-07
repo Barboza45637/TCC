@@ -43,7 +43,7 @@ $periodos = $stmt->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($condominio['nome']) ?> - Rateia+</title>
-    <link rel="stylesheet" href="../tela1/consulta.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
     <style>
         .app-nav { background: rgba(0,0,0,0.4); backdrop-filter: blur(10px); padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
         .app-nav a { color: #dcefff; text-decoration: none; margin-left: 20px; }
@@ -67,10 +67,6 @@ $periodos = $stmt->fetchAll();
     </style>
 </head>
 <body>
-
-    <video autoplay muted loop class="video-bg">
-        <source src="../tela1/luz.mp4" type="video/mp4">
-    </video>
 
     <nav class="app-nav">
         <div>
@@ -101,11 +97,11 @@ $periodos = $stmt->fetchAll();
                 </div>
                 <div class="tile">
                     <div class="num"><?= $totalFornecimentosAgua ?></div>
-                    <span>Fornecimentos água</span>
+                    <a href="config_agua.php?condominio_id=<?= $id ?>">Config. Água</a>
                 </div>
                 <div class="tile">
                     <div class="num"><?= $totalRelogiosEnergia ?></div>
-                    <span>Relógios energia</span>
+                    <a href="config_energia.php?condominio_id=<?= $id ?>">Config. Energia</a>
                 </div>
             </div>
         </div>
@@ -139,6 +135,7 @@ $periodos = $stmt->fetchAll();
                     </tbody>
                 </table>
                 <a href="periodo_abrir.php?condominio_id=<?= $id ?>" class="btn">+ Novo período</a>
+                <a href="historico_periodos.php?condominio_id=<?= $id ?>" style="margin-left: 12px; color: #00c3ff;">Ver todo o histórico</a>
             <?php endif; ?>
         </div>
     </div>

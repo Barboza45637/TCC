@@ -18,19 +18,14 @@ $basePrefix = getBasePath() === '' ? '' : rtrim(getBasePath(), '/') . '/';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Rateia+</title>
     <base href="<?= htmlspecialchars($basePrefix ?: '/') ?>">
-    <link rel="stylesheet" href="<?= $basePrefix ?>tela1/consulta.css">
+    <link rel="stylesheet" href="<?= $basePrefix ?>assets/css/app.css">
 </head>
 <body>
-
-    <video autoplay muted loop class="video-bg">
-        <source src="<?= $basePrefix ?>tela1/luz.mp4" type="video/mp4">
-    </video>
 
     <nav class="navbar">
         <div class="logo">Rateia+</div>
         <ul class="menu">
             <li><a href="<?= $basePrefix ?>index.php">Início</a></li>
-            <li><a href="<?= $basePrefix ?>tela1/consulta.html">Consultar</a></li>
             <li><a href="<?= $basePrefix ?>login.php">Login</a></li>
         </ul>
     </nav>

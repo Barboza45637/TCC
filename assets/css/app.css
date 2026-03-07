@@ -1,36 +1,25 @@
 body {
     margin: 0;
     font-family: 'Segoe UI', Arial, sans-serif;
-    color: white;
+    color: #e6f4ff;
+    text-align: left;
     overflow-x: hidden;
     background: linear-gradient(135deg, #0a1a2f, #0f3057, #001f3f);
+    min-height: 100vh;
 }
 
-/* VIDEO DE FUNDO */
-.video-bg {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    min-width: 100%;
-    min-height: 100%;
-    transform: translate(-50%, -50%);
-    object-fit: cover;
-    z-index: -3;
-    filter: brightness(0.6) saturate(1.2);
-}
-
-/* OVERLAY AZUL PS4 */
 body::after {
     content: "";
     position: fixed;
     inset: 0;
-    background: radial-gradient(circle at 30% 50%, rgba(0, 195, 255, 0.15), transparent 60%),
-                radial-gradient(circle at 70% 40%, rgba(0, 100, 255, 0.1), transparent 60%),
-                rgba(0, 0, 0, 0.6);
+    background:
+        radial-gradient(circle at 20% 40%, rgba(0,195,255,0.15), transparent 60%),
+        radial-gradient(circle at 80% 60%, rgba(0,120,255,0.1), transparent 60%),
+        rgba(0,0,0,0.6);
     z-index: -2;
+    pointer-events: none;
 }
 
-/* NAVBAR */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -38,18 +27,20 @@ body::after {
     padding: 20px 60px;
     background: rgba(0, 0, 0, 0.4);
     backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
 .logo {
     font-size: 22px;
     font-weight: 600;
     letter-spacing: 1px;
+    color: #ffffff;
 }
 
 .menu {
     list-style: none;
     display: flex;
-    gap: 30px;
+    gap: 35px;
     margin: 0;
     padding: 0;
 }
@@ -57,8 +48,8 @@ body::after {
 .menu a {
     text-decoration: none;
     color: #dcefff;
-    transition: 0.3s;
     font-weight: 500;
+    transition: 0.3s;
 }
 
 .menu a:hover {
@@ -66,23 +57,51 @@ body::after {
     text-shadow: 0 0 10px #00c3ff;
 }
 
-/* LOGIN PS4 STYLE */
+.container {
+    padding: 160px 60px;
+    max-width: 700px;
+}
+
+.container h1 {
+    font-size: 50px;
+    margin-bottom: 25px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.container p {
+    max-width: 600px;
+    margin-bottom: 35px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #cde9ff;
+}
+
+.barra-contato {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(10px);
+    padding: 16px 60px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    font-size: 14px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #dcefff;
+}
+
 .login-container {
     position: relative;
     margin: 150px auto;
     width: 340px;
     padding: 40px;
     border-radius: 16px;
-
     background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(20px);
-
     border: 1px solid rgba(255, 255, 255, 0.2);
-
-    box-shadow: 
-        0 0 25px rgba(0, 195, 255, 0.2),
-        inset 0 0 15px rgba(255, 255, 255, 0.05);
-
+    box-shadow: 0 0 25px rgba(0, 195, 255, 0.2), inset 0 0 15px rgba(255, 255, 255, 0.05);
     color: white;
     z-index: 1;
 }
@@ -94,19 +113,17 @@ body::after {
     letter-spacing: 1px;
 }
 
-/* INPUTS */
 .login-container input {
     width: 100%;
     padding: 12px;
     margin: 12px 0;
     border-radius: 8px;
     border: none;
-
     background: rgba(255, 255, 255, 0.1);
     color: white;
-
     outline: none;
     transition: 0.3s;
+    box-sizing: border-box;
 }
 
 .login-container input::placeholder {
@@ -118,19 +135,16 @@ body::after {
     background: rgba(255, 255, 255, 0.15);
 }
 
-/* BOTÃO PS4 */
 .login-container button {
     width: 100%;
     padding: 12px;
     border-radius: 8px;
     border: none;
-
     background: linear-gradient(90deg, #007bff, #00c3ff);
     color: white;
     font-weight: 600;
     letter-spacing: 1px;
     cursor: pointer;
-
     transition: 0.3s;
 }
 

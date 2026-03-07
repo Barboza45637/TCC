@@ -41,7 +41,7 @@ C:\xampp\htdocs\sistema-relogios\
 ├── database\
 ├── includes\
 ├── pages\
-├── tela1\          (CSS, vídeos e telas estáticas)
+├── assets\          (CSS em assets/css/)
 ├── docs\            (SPEC e documentação)
 ├── index.php
 ├── README.md

@@ -12,6 +12,29 @@ $stmt->execute([$periodoId]);
 $periodo = $stmt->fetch();
 if (!$periodo || $periodo['status'] !== 'aberto') { header('Location: periodo.php?id=' . $periodoId); exit; }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['confirmar'] ?? '') === '1') {
+    $stmt = $pdo->prepare('
+        SELECT a.id AS apartamento_id,
+               (SELECT SUM(l.consumo_calculado) FROM leituras_agua_apto l JOIN medidores_agua m ON m.id = l.medidor_id WHERE m.apartamento_id = a.id AND l.periodo_id = ?) AS consumo_agua_m3,
+               (SELECT SUM(l.custo_rateado) FROM leituras_agua_apto l JOIN medidores_agua m ON m.id = l.medidor_id WHERE m.apartamento_id = a.id AND l.periodo_id = ?) AS custo_agua,
+               (SELECT SUM(l.consumo_calculado) FROM leituras_energia_apto l JOIN medidores_energia m ON m.id = l.medidor_id WHERE m.apartamento_id = a.id AND l.periodo_id = ?) AS consumo_energia_kwh,
+               (SELECT SUM(l.custo_rateado) FROM leituras_energia_apto l JOIN medidores_energia m ON m.id = l.medidor_id WHERE m.apartamento_id = a.id AND l.periodo_id = ?) AS custo_energia
+        FROM periodos p
+        JOIN apartamentos a ON a.condominio_id = p.condominio_id AND a.ativo = 1
+        WHERE p.id = ?
+    ');
+    $stmt->execute([$periodoId, $periodoId, $periodoId, $periodoId, $periodoId]);
+    $aptos = $stmt->fetchAll();
+    $ins = $pdo->prepare('
+        INSERT INTO relatorios_apto (periodo_id, apartamento_id, consumo_agua_m3, custo_agua, consumo_energia_kwh, custo_energia, custo_total)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        ON DUPLICATE KEY UPDATE consumo_agua_m3=VALUES(consumo_agua_m3), custo_agua=VALUES(custo_agua), consumo_energia_kwh=VALUES(consumo_energia_kwh), custo_energia=VALUES(custo_energia), custo_total=VALUES(custo_total), gerado_em=NOW()
+    ');
+    foreach ($aptos as $row) {
+        $custoAgua = $row['custo_agua'] !== null ? (float) $row['custo_agua'] : 0;
+        $custoEnergia = $row['custo_energia'] !== null ? (float) $row['custo_energia'] : 0;
+        $total = $custoAgua + $custoEnergia;
+        $ins->execute([$periodoId, $row['apartamento_id'], $row['consumo_agua_m3'], $row['custo_agua'], $row['consumo_energia_kwh'], $row['custo_energia'], $total]);
+    }
     $stmt = $pdo->prepare('UPDATE periodos SET status = ?, fechado_em = NOW() WHERE id = ?');
     $stmt->execute(['fechado', $periodoId]);
     header('Location: periodo.php?id=' . $periodoId . '&fechado=1');
@@ -24,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['confirmar'] ?? '') === '1'
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fechar período - Rateia+</title>
-    <link rel="stylesheet" href="../tela1/consulta.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
     <style>
         .app-nav { background: rgba(0,0,0,0.4); padding: 16px 32px; }
         .app-nav a { color: #dcefff; text-decoration: none; margin-right: 20px; }
@@ -36,7 +59,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['confirmar'] ?? '') === '1'
     </style>
 </head>
 <body>
-    <video autoplay muted loop class="video-bg"><source src="../tela1/luz.mp4" type="video/mp4"></video>
     <nav class="app-nav">
         <a href="periodo.php?id=<?= $periodoId ?>">← Período</a>
     </nav>

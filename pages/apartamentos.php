@@ -31,7 +31,7 @@ $apartamentos = $stmt->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apartamentos - <?= htmlspecialchars($condominio['nome']) ?> - Rateia+</title>
-    <link rel="stylesheet" href="../tela1/consulta.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
     <style>
         .app-nav { background: rgba(0,0,0,0.4); padding: 16px 32px; display: flex; gap: 20px; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
         .app-nav a { color: #dcefff; text-decoration: none; }
@@ -45,10 +45,6 @@ $apartamentos = $stmt->fetchAll();
     </style>
 </head>
 <body>
-
-    <video autoplay muted loop class="video-bg">
-        <source src="../tela1/luz.mp4" type="video/mp4">
-    </video>
 
     <nav class="app-nav">
         <a href="dashboard.php">Rateia+</a>
