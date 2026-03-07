@@ -1,0 +1,12 @@
+A idéia é criar um controle de gerenciamento de gastos de energia e agua.
+onde o usuário tem uma quantidade de apartamentos, e ele tem alguns registros que são divididos em alguns apartamentos, por exemplo
+ele pode ter o registro 1, e esse registro 1 é divido entre o apartamento 1, 2 e 3
+e sucetivamente ele pode ter outros registros que são dividios por outros apartamentos.
+esse é o de energia.
+
+Já o de agua são 2 fornecimentos diferentes
+
+a ideia é ajudar o dono dos apartamentos gerenciar quanto cada inquilino paga.
+
+porém temos esse caso, onde o tanto de registros gerais para agua são 2, e eles devem somar para saber o total da cubagem, e depois dividir sobre o relógio de cada um dos inquilinos
+já a energia tem mais relógios e esses relógios são divididos pelos apartamentos especificos que eles são divididos.

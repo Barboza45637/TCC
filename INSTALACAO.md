@@ -40,8 +40,9 @@ C:\xampp\htdocs\sistema-relogios\
 ├── config\
 ├── database\
 ├── includes\
-├── assets\
 ├── pages\
+├── tela1\          (CSS, vídeos e telas estáticas)
+├── docs\            (SPEC e documentação)
 ├── index.php
 ├── README.md
 └── INSTALACAO.md
@@ -72,13 +73,16 @@ C:\xampp\htdocs\sistema-relogios\
 5. Clique em "Executar"
 
 ### 3.4 Verificar as tabelas
-Após a importação, você deve ver estas tabelas:
-- ✅ `apartamentos`
-- ✅ `fornecimentos`
-- ✅ `medidores`
-- ✅ `leituras`
-- ✅ `contas`
-- ✅ `rateios`
+Após a importação, você deve ver estas tabelas (esquema Rateia+ / SPEC-001):
+- ✅ `administradores` (login)
+- ✅ `condominios`
+- ✅ `apartamentos`, `inquilinos`
+- ✅ `fornecimentos_agua`, `medidores_agua`
+- ✅ `relogios_externos_energia`, `relogios_apartamentos`, `medidores_energia`
+- ✅ `periodos`
+- ✅ `leituras_fornecimento_agua`, `leituras_agua_apto`
+- ✅ `leituras_relogio_externo`, `leituras_energia_apto`
+- ✅ `relatorios_apto`
 
 ## ⚙️ Passo 4: Configurar a Conexão
 
@@ -93,43 +97,42 @@ define('DB_PASS', '');                 // Senha vazia (padrão)
 ```
 
 ### 4.2 Testar conexão
-1. No navegador, acesse: `http://localhost/sistema-relogios/config/database.php`
-2. Você deve ver: "✅ Conexão com o banco de dados realizada com sucesso!"
+1. Acesse a página inicial: `http://localhost/sistema-relogios`
+2. Você deve ver a landing **Rateia+** (vídeo de fundo e texto sobre rateio)
+3. Clique em **Login** e entre na área do administrador
 
 ## 🌐 Passo 5: Acessar o Sistema
 
-### 5.1 Acessar a página principal
+### 5.1 Login do administrador
 1. No navegador, digite: `http://localhost/sistema-relogios`
-2. Você deve ver o dashboard do sistema
-3. Verifique se as estatísticas estão aparecendo
+2. Clique em **Login** no menu
+3. Use as credenciais padrão (após importar o schema):
+   - **E-mail:** `admin@rateia.com`
+   - **Senha:** `password`
+4. Após entrar, você verá o **Dashboard** com a lista de condomínios
 
 ### 5.2 Navegar pelo sistema
-1. Clique em "Apartamentos" no menu
-2. Teste cadastrar um apartamento
-3. Verifique se aparece na listagem
+1. Cadastre um **condomínio** (Dashboard → Novo condomínio)
+2. Abra o condomínio e cadastre **apartamentos**
+3. Abra um **período** (mês/ano) para depois lançar leituras de água e energia
 
 ## 📚 Passo 6: Primeiros Passos
 
-### 6.1 Cadastrar apartamentos
-1. Vá em "Apartamentos" → "Novo Apartamento"
-2. Preencha:
-   - Número: `101`
-   - Bloco: `A`
-   - Ocupante: `João Silva`
-   - Telefone: `(11) 99999-9999`
-   - Email: `joao@email.com`
-3. Clique em "Cadastrar"
+### 6.1 Cadastrar condomínio
+1. Após o login, no Dashboard clique em **Novo condomínio**
+2. Preencha nome, endereço (opcional) e cidade (opcional)
+3. Clique em **Salvar**
 
-### 6.2 Cadastrar medidores
-1. Vá em "Medidores" → "Novo Medidor"
-2. Preencha os dados do hidrômetro ou relógio
-3. Associe ao apartamento criado
+### 6.2 Cadastrar apartamentos
+1. Abra o condomínio criado
+2. Em **Resumo**, clique em **Apartamentos**
+3. Clique em **Novo apartamento** e informe a identificação (ex: `101`, `Apto B`)
+4. Repita para cada unidade
 
-### 6.3 Fazer leituras
-1. Vá em "Leituras" → "Nova Leitura"
-2. Selecione o medidor
-3. Digite a leitura atual
-4. O sistema calcula automaticamente o consumo
+### 6.3 Abrir período e lançamentos
+1. No detalhe do condomínio, em **Períodos recentes** clique em **Novo período**
+2. Escolha mês e ano e **Abrir período**
+3. No período aberto, as opções **Lançar água** e **Lançar energia** estarão disponíveis (implementação completa nas próximas etapas conforme SPEC)
 
 ## 🔍 Passo 7: Verificar Funcionamento
 
