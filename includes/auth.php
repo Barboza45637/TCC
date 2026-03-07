@@ -16,7 +16,7 @@ function estaLogado(): bool
 function requireLogin(): void
 {
     if (!estaLogado()) {
-        header('Location: ' . baseUrl('pages/login.php'));
+        header('Location: ' . baseUrl('login.php'));
         exit;
     }
 }
@@ -34,12 +34,12 @@ function logout(): void
 
 function baseUrl(string $path = ''): string
 {
-    if (!defined('BASE_PATH')) {
-        define('BASE_PATH', getBasePath());
-    }
-    $base = BASE_PATH === '' ? '' : rtrim(BASE_PATH, '/');
+    $base = getBasePath();
     $path = ltrim($path, '/');
-    return $base === '' ? '/' . $path : $base . '/' . $path;
+    if ($base === '') {
+        return $path === '' ? '' : '/' . $path;
+    }
+    return rtrim($base, '/') . '/' . $path;
 }
 
 function getBasePath(): string

@@ -1,11 +1,14 @@
 <?php
-require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/auth.php';
+
 iniciarSessao();
 if (estaLogado()) {
-    header('Location: pages/dashboard.php');
+    header('Location: ' . baseUrl('pages/dashboard.php'));
     exit;
 }
+
+$base = getBasePath();
+$basePrefix = $base === '' ? '' : rtrim($base, '/') . '/';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -13,21 +16,22 @@ if (estaLogado()) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rateia+</title>
-    <link rel="stylesheet" href="tela1/telainicial.css">
+    <base href="<?= htmlspecialchars($basePrefix ?: '/') ?>">
+    <link rel="stylesheet" href="<?= $basePrefix ?>tela1/telainicial.css">
 </head>
 <body>
 
     <video autoplay loop muted playsinline class="video-bg">
-        <source src="tela1/sal.mp4" type="video/mp4">
+        <source src="<?= $basePrefix ?>tela1/sal.mp4" type="video/mp4">
     </video>
 
     <nav class="navbar">
         <div class="logo">Rateia+</div>
         <ul class="menu">
-            <li><a href="index.php">Home</a></li>
+            <li><a href="<?= $basePrefix ?>index.php">Home</a></li>
             <li><a href="#servicos">Serviços</a></li>
-            <li><a href="tela1/consulta.html">Consultar</a></li>
-            <li><a href="pages/login.php">Login</a></li>
+            <li><a href="<?= $basePrefix ?>tela1/consulta.html">Consultar</a></li>
+            <li><a href="<?= $basePrefix ?>login.php">Login</a></li>
         </ul>
     </nav>
 
