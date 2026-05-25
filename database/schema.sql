@@ -23,13 +23,15 @@ CREATE TABLE administradores (
 -- Condominios (F01)
 CREATE TABLE condominios (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  admin_id INT UNSIGNED NOT NULL,
   nome VARCHAR(255) NOT NULL,
   endereco VARCHAR(500) NULL,
   cidade VARCHAR(255) NULL,
   ativo TINYINT(1) NOT NULL DEFAULT 1,
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   atualizado_em DATETIME NULL ON UPDATE CURRENT_TIMESTAMP,
-  UNIQUE KEY uk_condominios_nome (nome)
+  UNIQUE KEY uk_condominios_nome (nome),
+  CONSTRAINT fk_condominios_admin FOREIGN KEY (admin_id) REFERENCES administradores (id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
 -- Apartamentos (F02)

@@ -68,7 +68,8 @@ $anoAtual = (int) date('Y');
         .card { background: rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; color: #fff; }
         .form-group { margin-bottom: 16px; }
         .form-group label { display: block; margin-bottom: 6px; color: #dcefff; }
-        .form-group select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; }
+        .form-group select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: #000; color: #fff; }
+        .form-group select option { background: #000; color: #fff; }
         .erro { color: #ff6b6b; margin-bottom: 12px; }
         .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; }
         .btn-primary { background: linear-gradient(90deg, #007bff, #00c3ff); color: #fff; }

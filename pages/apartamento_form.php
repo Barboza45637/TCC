@@ -1,4 +1,21 @@
 <?php
+$acao = $_GET['acao'] ?? 'novo';
+$id = isset($_GET['id']) ? (int) $_GET['id'] : null;
+
+$apartamento = null;
+
+if ($acao === 'editar' && $id) {
+    $stmt = $pdo->prepare('SELECT * FROM apartamentos WHERE id = ? AND condominio_id = ?');
+    $stmt->execute([$id, $condominioId]);
+    $apartamento = $stmt->fetch();
+
+    if (!$apartamento) {
+        header('Location: apartamentos.php?condominio_id=' . $condominioId);
+        exit;
+    }
+}
+
+
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/auth.php';
@@ -28,8 +45,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erro = 'Identificação é obrigatória.';
     } else {
         try {
-            $stmt = $pdo->prepare('INSERT INTO apartamentos (condominio_id, identificacao, ativo) VALUES (?, ?, 1)');
-            $stmt->execute([$condominioId, $identificacao]);
+            if ($acao === 'editar' && $id) {
+                $stmt = $pdo->prepare('UPDATE apartamentos SET identificacao = ? WHERE id = ? AND condominio_id = ?');
+                $stmt->execute([$identificacao, $id, $condominioId]);
+            
+                header('Location: apartamentos.php?condominio_id=' . $condominioId . '&atualizado=1');
+            } else {
+                $stmt = $pdo->prepare('INSERT INTO apartamentos (condominio_id, identificacao, ativo) VALUES (?, ?, 1)');
+                $stmt->execute([$condominioId, $identificacao]);
+            
+                header('Location: apartamentos.php?condominio_id=' . $condominioId . '&criado=1');
+            }
+            exit;
             header('Location: apartamentos.php?condominio_id=' . $condominioId . '&criado=1');
             exit;
         } catch (PDOException $e) {
@@ -56,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .card { background: rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; color: #fff; }
         .form-group { margin-bottom: 16px; }
         .form-group label { display: block; margin-bottom: 6px; color: #dcefff; }
-        .form-group input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; box-sizing: border-box; }
+        .form-group input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: #000; color: #fff; box-sizing: border-box; }
         .erro { color: #ff6b6b; margin-bottom: 12px; }
         .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; }
         .btn-primary { background: linear-gradient(90deg, #007bff, #00c3ff); color: #fff; }
@@ -71,12 +98,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <div class="page">
         <div class="card">
-            <h2>Novo apartamento</h2>
+        <h2><?= $acao === 'editar' ? 'Editar apartamento' : 'Novo apartamento' ?></h2>
             <?php if ($erro): ?><p class="erro"><?= htmlspecialchars($erro) ?></p><?php endif; ?>
             <form method="post">
                 <div class="form-group">
                     <label for="identificacao">Identificação (número ou nome) *</label>
-                    <input type="text" id="identificacao" name="identificacao" required placeholder="Ex: 101, Apto B">
+                    <input type="text" id="identificacao" name="identificacao" required 
+                    placeholder="Ex: 101, Apto B"
+                    value="<?= htmlspecialchars($apartamento['identificacao'] ?? '') ?>">
                 </div>
                 <button type="submit" class="btn btn-primary">Cadastrar</button>
                 <a href="apartamentos.php?condominio_id=<?= $condominioId ?>" class="btn btn-secondary">Cancelar</a>

@@ -61,15 +61,37 @@ $mesNome = $meses[(int)$periodo['mes']] ?? $periodo['mes'];
     <title>Resumo do período - Rateia+</title>
     <link rel="stylesheet" href="../assets/css/app.css">
     <style>
-        .app-nav { background: rgba(0,0,0,0.4); padding: 16px 32px; }
-        .app-nav a { color: #dcefff; text-decoration: none; margin-right: 20px; }
-        .page { max-width: 800px; margin: 40px auto; padding: 0 20px; }
-        .card { background: rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; color: #fff; }
-        table { width: 100%; border-collapse: collapse; color: #dcefff; }
-        th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        th { color: #00c3ff; }
-        .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; text-decoration: none; color: #00c3ff; font-weight: 600; margin-top: 16px; }
-    </style>
+    /* ... seus estilos anteriores ... */
+    .app-nav { background: rgba(0,0,0,0.4); padding: 16px 32px; }
+    .app-nav a { color: #dcefff; text-decoration: none; margin-right: 20px; }
+    .page { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    .card { background: rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; color: #fff; }
+    table { width: 100%; border-collapse: collapse; color: #dcefff; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    th { color: #00c3ff; }
+    .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; text-decoration: none; color: #00c3ff; font-weight: 600; margin-top: 16px; }
+
+    /* --- NOVOS ESTILOS PARA OS LINKS DA TABELA --- */
+    
+    /* Cor padrão do link (Azul bem claro/Ciano) */
+    table td a {
+        color: #80e2ff; 
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+    /* Cor após ser clicado (Visitado) - Substitui o Roxo por um azul suave */
+    table td a:visited {
+        color: #b0f0ff;
+    }
+
+    /* Efeito ao passar o mouse */
+    table td a:hover {
+        color: #fff;
+        text-decoration: underline;
+    }
+</style>
 </head>
 <body>
     <nav class="app-nav">

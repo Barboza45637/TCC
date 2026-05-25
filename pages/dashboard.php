@@ -7,7 +7,9 @@ iniciarSessao();
 requireLogin();
 
 $pdo = conectarBanco();
-$stmt = $pdo->query('SELECT id, nome, cidade, ativo, criado_em FROM condominios ORDER BY nome');
+$adminId = $_SESSION['admin_id'];
+$stmt = $pdo->prepare('SELECT id, nome, cidade, ativo, criado_em FROM condominios WHERE admin_id = ? ORDER BY nome');
+$stmt->execute([$adminId]);
 $condominios = $stmt->fetchAll();
 
 $mesAtual = (int) date('n');

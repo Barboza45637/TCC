@@ -64,9 +64,10 @@ $apartamentos = $stmt->fetchAll();
         table { width: 100%; border-collapse: collapse; color: #dcefff; }
         th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
         th { color: #00c3ff; }
-        .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; color: #fff; background: linear-gradient(90deg, #007bff, #00c3ff); border: none; cursor: pointer; }
+        .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; color: #fff; background: linear-gradient(90deg, #007bff, #00c3ff); border: none; cursor: pointer; transition: 0.3s ease; }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 195, 255, 0.3); }
         .form-inline { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
-        .form-inline input { padding: 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; width: 200px; }
+        .form-inline input { padding: 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: #000; color: #fff; width: 200px; }
         .ok { color: #51cf66; margin-bottom: 12px; }
     </style>
 </head>
@@ -112,7 +113,7 @@ $apartamentos = $stmt->fetchAll();
                             <td><?= $a['medidor_id'] ? htmlspecialchars($a['medidor_ident'] ?: '—') : '—' ?></td>
                             <td>
                                 <?php if ($a['medidor_id']): ?>
-                                    —
+                                    <a href="config_agua_edit.php?condominio_id=<?= $condominioId ?>&apartamento_id=<?= (int)$a['id'] ?>" class="btn">Editar</a>
                                 <?php else: ?>
                                     <a href="medidor_agua_form.php?condominio_id=<?= $condominioId ?>&apartamento_id=<?= (int)$a['id'] ?>">Cadastrar medidor</a>
                                 <?php endif; ?>

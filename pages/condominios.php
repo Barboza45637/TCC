@@ -7,14 +7,15 @@ iniciarSessao();
 requireLogin();
 
 $pdo = conectarBanco();
+$adminId = $_SESSION['admin_id'];
 $acao = $_GET['acao'] ?? 'listar';
 $id = isset($_GET['id']) ? (int) $_GET['id'] : null;
 
 if ($acao === 'novo' || $acao === 'editar') {
     $condominio = null;
     if ($id && $acao === 'editar') {
-        $stmt = $pdo->prepare('SELECT id, nome, endereco, cidade, ativo FROM condominios WHERE id = ?');
-        $stmt->execute([$id]);
+        $stmt = $pdo->prepare('SELECT id, nome, endereco, cidade, ativo FROM condominios WHERE id = ? AND admin_id = ?');
+        $stmt->execute([$id, $adminId]);
         $condominio = $stmt->fetch();
         if (!$condominio) {
             header('Location: condominios.php');
@@ -34,12 +35,12 @@ if ($acao === 'novo' || $acao === 'editar') {
         } else {
             try {
                 if ($id && $acao === 'editar') {
-                    $stmt = $pdo->prepare('UPDATE condominios SET nome = ?, endereco = ?, cidade = ?, ativo = ? WHERE id = ?');
-                    $stmt->execute([$nome, $endereco ?: null, $cidade ?: null, $ativo, $id]);
+                    $stmt = $pdo->prepare('UPDATE condominios SET nome = ?, endereco = ?, cidade = ?, ativo = ? WHERE id = ? AND admin_id = ?');
+                    $stmt->execute([$nome, $endereco ?: null, $cidade ?: null, $ativo, $id, $adminId]);
                     header('Location: condominios.php?atualizado=1');
                 } else {
-                    $stmt = $pdo->prepare('INSERT INTO condominios (nome, endereco, cidade, ativo) VALUES (?, ?, ?, ?)');
-                    $stmt->execute([$nome, $endereco ?: null, $cidade ?: null, $ativo]);
+                    $stmt = $pdo->prepare('INSERT INTO condominios (nome, endereco, cidade, ativo, admin_id) VALUES (?, ?, ?, ?, ?)');
+                    $stmt->execute([$nome, $endereco ?: null, $cidade ?: null, $ativo, $adminId]);
                     header('Location: condominios.php?criado=1');
                 }
                 exit;
@@ -55,7 +56,8 @@ if ($acao === 'novo' || $acao === 'editar') {
 }
 
 if ($acao === 'listar') {
-    $stmt = $pdo->query('SELECT id, nome, cidade, ativo FROM condominios ORDER BY nome');
+    $stmt = $pdo->prepare('SELECT id, nome, cidade, ativo FROM condominios WHERE admin_id = ? ORDER BY nome');
+    $stmt->execute([$adminId]);
     $lista = $stmt->fetchAll();
 }
 ?>
@@ -81,7 +83,7 @@ if ($acao === 'listar') {
         .btn-secondary { background: rgba(255,255,255,0.15); color: #dcefff; }
         .form-group { margin-bottom: 16px; }
         .form-group label { display: block; margin-bottom: 6px; color: #dcefff; }
-        .form-group input[type="text"], .form-group input[type="email"], .form-group textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; box-sizing: border-box; }
+        .form-group input[type="text"], .form-group input[type="email"], .form-group textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: #000; color: #fff; box-sizing: border-box; }
         .form-group input:focus, .form-group textarea:focus { outline: none; box-shadow: 0 0 10px rgba(0,195,255,0.4); }
         .form-group input[type="checkbox"] { margin-right: 8px; }
         .erro { color: #ff6b6b; margin-bottom: 12px; }

@@ -88,22 +88,37 @@ foreach ($relogios as $r) {
     <title>Config. Energia - Rateia+</title>
     <link rel="stylesheet" href="../assets/css/app.css">
     <style>
-        .app-nav { background: rgba(0,0,0,0.4); padding: 16px 32px; display: flex; gap: 20px; align-items: center; }
-        .app-nav a { color: #dcefff; text-decoration: none; }
-        .page { max-width: 750px; margin: 40px auto; padding: 0 20px; }
-        .card { background: rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; margin-bottom: 24px; color: #fff; }
-        .card h2 { margin-top: 0; }
-        table { width: 100%; border-collapse: collapse; color: #dcefff; }
-        th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        th { color: #00c3ff; }
-        .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; color: #fff; background: linear-gradient(90deg, #007bff, #00c3ff); border: none; cursor: pointer; }
-        .form-inline { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
-        .form-inline input, .form-inline select { padding: 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; }
-        .relogio-block { margin-bottom: 24px; }
-        .relogio-block h3 { color: #00c3ff; margin-bottom: 12px; }
-        .ok { color: #51cf66; margin-bottom: 12px; }
-        .aviso { color: #ffd43b; font-size: 14px; margin-top: 8px; }
-    </style>
+    .app-nav { background: rgba(0,0,0,0.4); padding: 16px 32px; display: flex; gap: 20px; align-items: center; }
+    .app-nav a { color: #dcefff; text-decoration: none; }
+    .page { max-width: 750px; margin: 40px auto; padding: 0 20px; }
+    .card { background: rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; margin-bottom: 24px; color: #fff; }
+    .card h2 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; color: #dcefff; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    th { color: #00c3ff; }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; color: #fff; background: linear-gradient(90deg, #007bff, #00c3ff); border: none; cursor: pointer; transition: 0.3s ease; }
+    .btn:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 195, 255, 0.3); }
+    .form-inline { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+    
+    .form-inline input, .form-inline select { 
+        padding: 8px; 
+        border-radius: 6px; 
+        border: 1px solid rgba(255,255,255,0.2); 
+        background: #000; 
+        color: #fff; 
+    }
+
+    /* ESTA É A PARTE QUE CORRIGE O SEU PROBLEMA */
+    .form-inline select option {
+        background-color: #1a2634; /* Cor escura sólida */
+        color: #fff;
+    }
+
+    .relogio-block { margin-bottom: 24px; }
+    .relogio-block h3 { color: #00c3ff; margin-bottom: 12px; }
+    .ok { color: #51cf66; margin-bottom: 12px; }
+    .aviso { color: #ffd43b; font-size: 14px; margin-top: 8px; }
+</style>
 </head>
 <body>
     <nav class="app-nav">
@@ -124,12 +139,13 @@ foreach ($relogios as $r) {
                 <div class="relogio-block">
                     <h3><?= htmlspecialchars($r['identificacao']) ?></h3>
                     <table>
-                        <thead><tr><th>Apartamento</th><th>Medidor interno</th></tr></thead>
+                        <thead><tr><th>Apartamento</th><th>Medidor interno</th><th>Ações</th></tr></thead>
                         <tbody>
                             <?php foreach ($relogiosComAptos[$r['id']] ?? [] as $a): ?>
                                 <tr>
                                     <td><?= htmlspecialchars($a['identificacao']) ?></td>
                                     <td><?= $a['medidor_id'] ? 'Cadastrado' : '—' ?></td>
+                                    <td><a class="btn" href="config_energia_edit.php?condominio_id=<?= $condominioId ?>&apartamento_id=<?= (int)$a['id'] ?>">Editar</a></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>
